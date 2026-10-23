@@ -39,6 +39,7 @@ endif
 _p2371_package_archive := $(call intermediates-dir-for,ETC,p2371_flash_package)/p2371_flash_package.txz
 
 $(_p2371_package_archive): $(INSTALLED_BMP_BLOB_TARGET) $(INSTALLED_KERNEL_TARGET) $(INSTALLED_RECOVERYIMAGE_TARGET) $(INSTALLED_TOS_TARGET)
+	@rm -f $(abspath $@)
 	@mkdir -p $(dir $@)/tegraflash
 	@mkdir -p $(dir $@)/scripts
 	@cp $(TEGRAFLASH_PATH)/* $(dir $@)/tegraflash/
